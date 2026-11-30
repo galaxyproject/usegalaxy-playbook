@@ -816,8 +816,9 @@ destinations:
       - anvil
       require:
       - pulsar
-      #reject:
-      #- offline
+      # Offline: concurrent jobs share one cvmfsexec tree in $HOME, so a job start can break running jobs, which are
+      # then recorded as ok without an exit code. Only test-anvil@usegalaxy.org (accepts offline) is scheduled here.
+      - offline
 
   # could just dual-purpose devgalaxy Pulsar for a100 access
   #rockfish_gpu:
