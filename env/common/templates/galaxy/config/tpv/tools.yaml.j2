@@ -1081,6 +1081,10 @@ tools:
     # prevent premature removal of untarred busco DBs
     - name: SINGULARITYENV_TAR_OPTIONS
       value: -m
+    # numpy's OpenBLAS maps a buffer per visible core in each of the --cpu pool workers; on a 48-core
+    # Stampede3 node that reserves hundreds of GB, likely why its busco jobs fail. busco makes no BLAS calls.
+    - name: SINGULARITYENV_OPENBLAS_NUM_THREADS
+      value: "1"
 
   toolshed.g2.bx.psu.edu/repos/iuc/dexseq/dexseq/.*:
     cores: 8
