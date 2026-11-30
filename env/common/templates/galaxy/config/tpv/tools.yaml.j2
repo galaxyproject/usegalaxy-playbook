@@ -1249,6 +1249,18 @@ tools:
     #  - stampede3-skx
     #  - stampede3
 
+  # These versions pass --skip_ani_screen, which the gtdbtk in their container
+  # rejects ("unrecognized arguments"), so every run fails. The few runs that
+  # Main recorded as ok produced an empty output without running gtdbtk.
+  toolshed.g2.bx.psu.edu/repos/iuc/gtdbtk_classify_wf/gtdbtk_classify_wf/2\.7\.[12]\+galaxy0:
+    rules:
+    - id: gtdbtk_27x_skip_ani_screen
+      if: true
+      fail: >-
+        GTDB-Tk Classify 2.7.1+galaxy0 and 2.7.2+galaxy0 do not work on
+        usegalaxy.org: gtdbtk rejects the --skip_ani_screen option they pass.
+        Please rerun with GTDB-Tk Classify 2.8.0.
+
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_load/gemini_load/.*:
     cores: 8
     mem: 32
