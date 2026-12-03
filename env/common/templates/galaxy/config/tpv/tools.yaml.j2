@@ -1846,6 +1846,10 @@ tools:
     params:
       container_override: [{type: singularity, shell: '/bin/sh', identifier: "/cvmfs/main.galaxyproject.org/singularity/focaloop:0.4.0--0"}]
 
+  toolshed.g2.bx.psu.edu/repos/nekrut/focaloop_[^/]*/focaloop_[^/]*/0\.5\.3.*:
+    params:
+      container_override: [{type: singularity, shell: '/bin/sh', identifier: "/cvmfs/main.galaxyproject.org/singularity/focaloop:0.5.3--0"}]
+
   toolshed.g2.bx.psu.edu/repos/nekrut/focaloop_expressionloop/focaloop_expressionloop/.*:
     cores: 16
     mem: 58
@@ -1857,6 +1861,29 @@ tools:
   toolshed.g2.bx.psu.edu/repos/nekrut/focaloop_geneloop/focaloop_geneloop/.*:
     cores: 64
     mem: 240
+
+  toolshed.g2.bx.psu.edu/repos/nekrut/focaloop_assemblyloop/focaloop_assemblyloop/.*:
+    cores: 16
+    mem: |
+      input_size = helpers.get_input_size(job)
+      min(max(int(input_size * 4), 58), max_scaled_mem)
+    context:
+      time: "48:00:00"
+    scheduling:
+      accept:
+      - training-large
+
+  toolshed.g2.bx.psu.edu/repos/nekrut/focaloop_chrom_align/focaloop_chrom_align/.*:
+    cores: 8
+    mem: 28
+
+  toolshed.g2.bx.psu.edu/repos/nekrut/focaloop_chromatinloop/focaloop_chromatinloop/.*:
+    cores: 16
+    mem: 58
+
+  toolshed.g2.bx.psu.edu/repos/nekrut/focaloop_metaloop/focaloop_metaloop/.*:
+    cores: 16
+    mem: 58
 
   toolshed.g2.bx.psu.edu/repos/nekrut/focaloop_query/focaloop_query/.*:
     cores: 4
