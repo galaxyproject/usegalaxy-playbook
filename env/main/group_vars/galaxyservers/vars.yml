@@ -209,7 +209,6 @@ galaxy_job_conf_singularity_volumes:
     - "$job_directory/configs:rw"
     - "$job_directory/outputs:rw"
     - "$job_directory/tmp:rw"
-    - "{{ galaxy_object_store_cache_path }}:ro"
     # what was this needed for?
     #- "{{ galaxy_new_file_path }}:ro"
     - "/corral4/{{ galaxy_instance_codename }}/objects:ro"
