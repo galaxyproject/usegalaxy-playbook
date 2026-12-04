@@ -1,0 +1,29 @@
+---
+
+# Write a .gz next to every compressible static file, so the load balancers can serve them with
+# nginx's gzip_static instead of compressing each request on the fly. The client bundles are up to
+# ~11 MB, and compressing them per request saturated galaxy-main's CPU during a crawler flood.
+#
+# Everything is recompressed on every build: nginx serves an existing .gz without comparing it to
+# the original, so a stale one would serve old code. -n leaves the name and timestamp out of the
+# .gz, so unchanged files compress to identical bytes and CVMFS stores them only once.
+
+- name: Remove precompressed static files whose original is gone
+  ansible.builtin.shell: |
+    find {{ galaxy_server_dir }}/static -type f -name '*.gz' -print0 |
+      while IFS= read -r -d '' f; do
+        [ -e "${f%.gz}" ] || { rm -f "$f" && echo "$f"; }
+      done
+  register: __usegalaxy_cvmfs_stale_gz_result
+  changed_when: __usegalaxy_cvmfs_stale_gz_result.stdout != ""
+
+- name: Precompress static files
+  ansible.builtin.shell: |
+    set -o pipefail
+    find {{ galaxy_server_dir }}/static -type f -size +1k \
+        \( -name '*.js' -o -name '*.mjs' -o -name '*.css' -o -name '*.json' -o -name '*.svg' \
+           -o -name '*.html' -o -name '*.txt' -o -name '*.wasm' -o -name '*.map' \) -print0 |
+      xargs -0 -r -n 64 -P 4 gzip -9 -k -f -n
+  args:
+    executable: /bin/bash
+  changed_when: true
