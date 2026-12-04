@@ -691,6 +691,13 @@ tools:
     scheduling:
       accept:
       - training-large
+    rules:
+    # The shared DB sizes by hg_size when it's set: ~378 GB for a human genome at the default kcov, above max_scaled_mem
+    - {id: tpvdb_hifiasm_expert_memory_rule, if: false}
+
+  toolshed.g2.bx.psu.edu/repos/galaxy-australia/smudgeplot/smudgeplot/.*:
+    # The shared DB's input_size * 15 has no floor, keep at least the 8 GB it used to request
+    mem: max(input_size * 15, 8)
 
   # the image exists, it just takes a long time to convert
   toolshed.g2.bx.psu.edu/repos/bgruening/mitohifi/mitohifi/3\+galaxy0:
@@ -1103,6 +1110,14 @@ tools:
       index_param: reference_source|ref_file
       index_table: bwa_mem2_indexes
       index_files: [".0123", ".bwt.2bit.64", ".pac"]
+    rules:
+    # The shared DB's size rules set mem, which would replace the cached-index expressions below. Until
+    # galaxyproject/tpv-shared-database#125 is merged, turn them off.
+    - {id: tpvdb_bwa_mem2_small_input_rule, if: false}
+    - {id: tpvdb_bwa_mem2_medium_input_rule, if: false}
+    - {id: tpvdb_bwa_mem2_large_input_rule, if: false}
+    - {id: tpvdb_bwa_mem2_xlarge_input_rule, if: false}
+    - {id: tpvdb_bwa_mem2_history_reference_rule, if: false}
     cores: |
       {{ tpv_python_blobs['cached_index'] | indent(width=6) }}
       ref_size = 0
@@ -1290,6 +1305,11 @@ tools:
       index_table: hisat2_indexes
       index_files: [".*.ht2", ".*.ht2l"]
     rules:
+    # The shared DB's size rules set mem, which would replace _cached_index_aligner's expression. Until
+    # galaxyproject/tpv-shared-database#125 is merged, turn them off.
+    - {id: tpvdb_hisat2_small_input_rule, if: false}
+    - {id: tpvdb_hisat2_medium_input_rule, if: false}
+    - {id: tpvdb_hisat2_large_input_rule, if: false}
     - id: hisat2_small_input_rule
       if: input_size < 0.5
       cores: 2
@@ -1605,6 +1625,14 @@ tools:
     cores: 4
     mem: 14
 
+  toolshed.g2.bx.psu.edu/repos/iuc/quast/quast/.*:
+    rules:
+    # The shared DB asks 250 GB for large mode with a reference, above max_scaled_mem
+    - id: tpvdb_quast_memory
+      if: |
+        helpers.job_args_match(job, app, {"assembly": {"ref": {"use_ref": "true"}}, "large": True})
+      mem: max_scaled_mem
+
   _spades_flavors:
     abstract: true
     # TODO: shared db mostly uses 10/250, but our min for HPC is 16
@@ -1774,6 +1802,8 @@ tools:
       reject:
       - cyclone
     rules:
+    # The shared DB fails Trinity at 1 GB of input, trinity_fail_rule below allows up to 20 GB
+    - {id: tpvdb_trinity_fail_rule, if: false}
     - id: require_login
       if: user is None
       fail: An account is required to run this tool. Please log in or create an account.
