@@ -1845,10 +1845,16 @@ tools:
   toolshed.g2.bx.psu.edu/repos/nekrut/focaloop_[^/]*/focaloop_[^/]*/0\.4\.0.*:
     params:
       container_override: [{type: singularity, shell: '/bin/sh', identifier: "/cvmfs/main.galaxyproject.org/singularity/focaloop:0.4.0--0"}]
+    scheduling:
+      reject:
+      - hpc
 
   toolshed.g2.bx.psu.edu/repos/nekrut/focaloop_[^/]*/focaloop_[^/]*/0\.5\.3.*:
     params:
       container_override: [{type: singularity, shell: '/bin/sh', identifier: "/cvmfs/main.galaxyproject.org/singularity/focaloop:0.5.3--0"}]
+    scheduling:
+      reject:
+      - hpc
 
   toolshed.g2.bx.psu.edu/repos/nekrut/focaloop_expressionloop/focaloop_expressionloop/.*:
     cores: 16
