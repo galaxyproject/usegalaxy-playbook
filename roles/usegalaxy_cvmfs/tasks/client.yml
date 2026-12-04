@@ -48,6 +48,9 @@
         state: absent
       loop: "{{ __galaxy_node_modules_dirs_result.files }}"
 
+    - name: Precompress static files for nginx gzip_static
+      include_tasks: precompress_static.yml
+
     - name: Abort if requested
       fail:
         msg: "Aborting as requested"
