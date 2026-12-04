@@ -1869,15 +1869,12 @@ tools:
     mem: 240
 
   toolshed.g2.bx.psu.edu/repos/nekrut/focaloop_assemblyloop/focaloop_assemblyloop/.*:
-    # Per Anton's testing it runs fast with lots of cores, send it to HPC
-    cores: 64
-    mem: 190
-    #cores: 16
-    #mem: |
-    #  input_size = helpers.get_input_size(job)
-    #  min(max(int(input_size * 4), 58), max_scaled_mem)
-    #context:
-    #  time: "48:00:00"
+    cores: 16
+    mem: |
+      input_size = helpers.get_input_size(job)
+      min(max(int(input_size * 4), 58), max_scaled_mem)
+    context:
+      time: "48:00:00"
     scheduling:
       accept:
       - training-large
