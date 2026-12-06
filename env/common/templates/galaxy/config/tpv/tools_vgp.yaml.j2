@@ -40,9 +40,9 @@ tools:
     cores: 128
     mem: 980
 
-  # seems to use exactly the amount allocated semi-regularly without crashing
+  # memory.peak counts page cache, so it fills any limit; 309 VGP jobs in a year, inputs up to 99 GB, peaked at 10.7 GB at most
   toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_sort_header_tool/.*:
-    mem: 58
+    mem: 12
 
   toolshed.g2.bx.psu.edu/repos/iuc/samtools_fixmate/samtools_fixmate/.*:
     mem: 58
