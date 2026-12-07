@@ -178,12 +178,13 @@ destinations:
       - cvmfs
       - singularity
       - docker
+      - vgl
+      - vgp
       require:
       - pulsar
       - bridges2-em
-      - vgl
-      #reject:
-      #- offline
+      reject:
+      - offline
 
   stampede3_nvdimm:
     inherits: _default_environment_vgp
@@ -253,9 +254,10 @@ destinations:
       - cvmfs
       - singularity
       - docker
+      - vgl
+      - vgp
       require:
       - pulsar
       - stampede3-nvdimm
-      - vgl
       #reject:
       #- offline

@@ -193,13 +193,13 @@ tools:
         ont = options.get("mode", {}).get("mode_selector", None) == "ont"
         (input_size >= 120 and ont) or input_size >= 240
       # Bridges-2 EM
-      cores: min(max(int((input_size * 4)/1024), 1), 4) * 24
+      #cores: min(max(int((input_size * 4)/1024), 1), 4) * 24
       # just needs to be inside the min/max range, mem is a product of cores
-      mem: 1024
+      #mem: 1024
       # Stampede3 nvdimm
-      #cores: 80
-      #mem: 3080
+      cores: 80
+      mem: 3080
       scheduling:
         require:
-        #- stampede3-nvdimm
-        - bridges2-em
+        - stampede3-nvdimm
+        #- bridges2-em
