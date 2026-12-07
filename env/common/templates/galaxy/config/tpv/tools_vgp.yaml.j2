@@ -44,8 +44,15 @@ tools:
   toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_sort_header_tool/.*:
     mem: 58
 
+  # fixmate streams one read name at a time: 0.3-0.4 GB for a 30 GB Hi-C qname_sorted.bam, so the 7.8 GB in
+  # tools.yaml is enough. Any other input is name-sorted first, and since wrapper 1.22+galaxy3 that sort uses 75%
+  # of the job's memory instead of running out of it, so give it what samtools_sort gets on VGP.
   toolshed.g2.bx.psu.edu/repos/iuc/samtools_fixmate/samtools_fixmate/.*:
-    mem: 58
+    rules:
+    - id: vgp_samtools_fixmate_name_sort_rule
+      if: helpers.get_input_dataset(job, "bamfile").extension != "qname_sorted.bam"
+      cores: 10
+      mem: 28
 
   toolshed.g2.bx.psu.edu/repos/iuc/samtools_markdup/samtools_markdup/.*:
     mem: 28
