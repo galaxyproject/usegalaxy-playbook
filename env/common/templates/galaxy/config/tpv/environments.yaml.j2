@@ -287,7 +287,8 @@ destinations:
     max_accepted_cores: 32
     max_accepted_mem: 256
     max_cores: 8
-    max_mem: 96
+    # Cyclone nodes have 90000 MB (RealMemory), so --mem above that is never scheduled
+    max_mem: 87
     params:
       {{ cyclone_native_specification }}: "--nodes=1 --ntasks={max(min(int(mem/4), 20), 1)} --mem={round(mem*1024)} --time={time or default_time} --partition={cyclone_large_partition}"
     scheduling:
@@ -1095,7 +1096,8 @@ destinations:
     max_accepted_cores: 32
     max_accepted_mem: 256
     max_cores: 8
-    max_mem: 96
+    # Cyclone nodes have 90000 MB (RealMemory), so --mem above that is never scheduled
+    max_mem: 87
     params:
       native_specification: "--nodes=1 --ntasks={max(min(int(mem/4), 20), 1)} --mem={round(mem*1024)} --time={time or default_time} --partition={cyclone_large_partition}{' -w ' + cyclone_node if cyclone_node else ''}"
     scheduling:
