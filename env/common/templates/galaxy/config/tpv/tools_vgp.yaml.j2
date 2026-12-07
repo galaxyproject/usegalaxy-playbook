@@ -87,7 +87,11 @@ tools:
   toolshed.g2.bx.psu.edu/repos/iuc/bandage/bandage_image/0\.8\..*:
     mem: 58
 
-  toolshed.g2.bx.psu.edu/repos/iuc/busco/busco/.*:
+  # Only busco 5.x needs this: with miniprot it can run out of even 480 GB (10 VGP OOMs here, 94 at 120 GB on Main).
+  # busco 6 (VGP5 on IWC uses 6.1) gets the 120 GB in tools.yaml. It has had no OOM in 5,700 metaeuk and miniprot
+  # jobs on Main, with genomes up to 6.8 Gb (metaeuk) and 15.5 Gb (miniprot), and a zebra finch genome with
+  # vertebrata_odb12 needed 17 GB (metaeuk) and 14 GB (miniprot) without page cache.
+  toolshed.g2.bx.psu.edu/repos/iuc/busco/busco/5\..*:
     cores: 64
     mem: 480
 
