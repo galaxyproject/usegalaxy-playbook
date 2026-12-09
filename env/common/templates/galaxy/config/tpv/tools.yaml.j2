@@ -1819,6 +1819,27 @@ tools:
   toolshed.g2.bx.psu.edu/repos/iuc/variant_analyzer/read2mut/.*:
     mem: 7
 
+  toolshed.g2.bx.psu.edu/repos/iuc/vg_autoindex/vg_autoindex/.*:
+    cores: 16
+    mem: min(max(int(input_size * 20) + 8, 14), max_scaled_mem)
+
+  toolshed.g2.bx.psu.edu/repos/iuc/vg_giraffe/vg_giraffe/.*:
+    cores: 16
+    mem: |
+      options = job.get_param_values(app)
+      ref = options.get("reference", {})
+      idx = options.get("indexes", {})
+      graph_gb = sum(ref[k].get_size() for k in ("gbz_name", "xg_name", "graph_name", "gbwt_name") if ref.get(k)) / 1024**3
+      index_gb = sum(idx[k].get_size() for k in ("minimizer_name", "dist_name", "zipcode_name") if idx.get(k)) / 1024**3
+      # giraffe rebuilds the minimizer unless its zipcodes are also given
+      complete = all(idx.get(k) for k in ("minimizer_name", "dist_name", "zipcode_name"))
+      if complete:
+          mem = (graph_gb + index_gb) * 1.5 + 8
+      else:
+          # minimizer index alone can be ~8.5x the graph
+          mem = graph_gb * 20 + 8
+      min(max(int(mem), 14), max_scaled_mem)
+
   toolshed.g2.bx.psu.edu/repos/iuc/vgp_chromosome_assignment/vgp_chromosome_assignment/.*:
     cores: 1
     mem: 14
