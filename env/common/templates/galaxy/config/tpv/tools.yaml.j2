@@ -664,6 +664,15 @@ tools:
       # 95th is 9x, 99th is 37x
       mem: min(max(int(helpers.get_input_size(job) * 12), 28), 240)
 
+  # Combined with the entry above. 2.9.7+galaxy0 detects errors aggressively, and on Cyclone, where TMPDIR is on
+  # Corral (NFS), Python's multiprocessing cleanup prints a harmless "OSError: [Errno 16] Device or resource busy"
+  # after flye exits 0, so every finished assembly is marked failed. 2.9.7+galaxy1 (bgruening/galaxytools#2165)
+  # detects errors by exit code again.
+  toolshed.g2.bx.psu.edu/repos/bgruening/flye/flye/2\.9\.7\+galaxy0:
+    scheduling:
+      reject:
+      - cyclone
+
   toolshed.g2.bx.psu.edu/repos/bgruening/gfastats/gfastats/.*:
     cores: 4
     mem: 3.06 + 1.809 * helpers.get_input_size(job)
