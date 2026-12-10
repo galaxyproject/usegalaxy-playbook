@@ -39,6 +39,9 @@ tools:
   toolshed.g2.bx.psu.edu/repos/galaxy-australia/smudgeplot/smudgeplot/.*:
     cores: 128
     mem: 980
+    rules:
+    # The shared DB fails smudgeplot at 25 GB of input
+    - {id: tpvdb_smudgeplot_fail_rule, if: false}
 
   # seems to use exactly the amount allocated semi-regularly without crashing
   toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_sort_header_tool/.*:
