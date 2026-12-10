@@ -1199,6 +1199,11 @@ tools:
 
   toolshed.g2.bx.psu.edu/repos/iuc/datamash_ops/datamash_ops/.*:
     mem: 28
+    rules:
+    - id: datamash_ops_small_input
+      # 11.9k jobs in a year: memory.peak (page cache included) p95 0.47 GB; p95 input 0.045 GB
+      if: input_size < 0.1
+      mem: 4
 
   toolshed.g2.bx.psu.edu/repos/iuc/datamash_transpose/datamash_transpose/1.8\+galaxy0:
     # https://github.com/galaxyproject/tools-iuc/issues/5621
