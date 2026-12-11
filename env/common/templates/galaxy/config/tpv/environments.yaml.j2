@@ -746,8 +746,13 @@ destinations:
     #  #value: "$SLURM_NTASKS"
     - name: GALAXY_MEMORY_MB
       value: "{int(mem*1024)}"
+    # Expanse sets TMPDIR to /tmp, the node's shared /tmp, and Galaxy keeps an inherited TMPDIR, so one full /tmp
+    # failed every job on that node (exp-8-38, 2026-12-05). Use the node-local scratch dir that Slurm creates and
+    # removes for each job, or the job's own tmp dir if it is missing. The volume list binds it over /tmp as well.
+    # (No braces here: TPV evaluates {...} in env entries.)
+    - execute: _gx_tmp="/scratch/xgalaxy/job_$SLURM_JOB_ID"; [ -d "$_gx_tmp" -a -w "$_gx_tmp" ] || _gx_tmp="$_GALAXY_JOB_TMP_DIR"; export TMPDIR="$_gx_tmp" TMP="$_gx_tmp" TEMP="$_gx_tmp" SINGULARITY_TMPDIR="$_gx_tmp"
     - name: TRINITY_SCRATCH_DIR
-      value: "/scratch/xgalaxy/job_$SLURM_JOB_ID"
+      value: $TMPDIR
     - name: SINGULARITYENV_TRINITY_SCRATCH_DIR
       value: $TRINITY_SCRATCH_DIR
     - name: SINGULARITY_CACHEDIR
