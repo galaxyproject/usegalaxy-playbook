@@ -318,6 +318,7 @@ base_app_main: &BASE_APP_MAIN
     - type: meminfo
     - type: uname
     - type: cgroup
+      sample_interval: 10
 
   # For handler heartbeats
   #use_heartbeat: true
