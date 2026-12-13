@@ -1749,6 +1749,11 @@ tools:
       cores: 16
       mem: 58
 
+  toolshed.g2.bx.psu.edu/repos/iuc/samtools_view/samtools_view/.*:
+    # CRAM or SAM to BAM runs samtools sort -m at 75% of the allocation. At the default 3.7 GB that
+    # leaves ~0.7 GB for page cache, and jobs were OOM killed while writing to shared storage.
+    mem: 7.8
+
   toolshed.g2.bx.psu.edu/repos/iuc/seqkit_split2/seqkit_split2/.*:
     cores: 4
     mem: 14
