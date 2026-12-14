@@ -265,6 +265,8 @@ galaxy_job_conf_singularity_volumes:
     - "__PULSAR_JOB_DIRECTORY__/.cvmfsexec/dist/cvmfs/vgp.galaxyproject.org:/cvmfs/vgp.galaxyproject.org:ro"
     - "__PULSAR_JOB_DIRECTORY__/.cvmfsexec/dist/cvmfs/idc.galaxyproject.org:/cvmfs/idc.galaxyproject.org:ro"
     - "/scratch:rw"
+    # TMPDIR is the per-job scratch dir set in the expanse TPV environment
+    - "$TMPDIR:/tmp:rw"
   anvil:
     - "$tool_directory:ro"
     - "$working_directory:rw"
