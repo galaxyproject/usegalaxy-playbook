@@ -3168,4 +3168,253 @@ $GALAXY_DATA_MANAGER_DATA_PATH/ncbi_fcs_gx_databases_ext/$value/$manifest_filena
             </output>
         </data_table>
     </data_manager>
+<data_manager id="data_manager_savont_dbs" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_savont_dbs/data_manager/data_manager_savont_dbs/0.0.1" shed_conf_file="/cvmfs/test.galaxyproject.org/config/shed_tool_conf.xml">
+        <tool file="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_savont_dbs/579401cd0db3/data_manager_savont_dbs/data_manager/data_manager_savont_dbs.xml" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_savont_dbs/data_manager_savont_dbs/0.9.0+galaxy0"><tool_shed>toolshed.g2.bx.psu.edu</tool_shed><repository_name>data_manager_savont_dbs</repository_name><repository_owner>iuc</repository_owner><installed_changeset_revision>579401cd0db3</installed_changeset_revision><id>toolshed.g2.bx.psu.edu/repos/iuc/data_manager_savont_dbs/data_manager_savont_dbs/0.9.0+galaxy0</id><version>0.9.0+galaxy0</version></tool><data_table name="savont_dbs">
+            <output>
+                <column name="value"/>
+                <column name="name"/>
+                <column name="path" output_ref="out_file">
+                    <move type="directory">
+                        <source>${path}</source>
+                        <target base="${GALAXY_DATA_MANAGER_DATA_PATH}">savont_dbs/${path}</target>
+                    </move>
+                    <value_translation>${GALAXY_DATA_MANAGER_DATA_PATH}/savont_dbs/${path}</value_translation>
+                    <value_translation type="function">abspath</value_translation>
+                </column>
+            </output>
+        </data_table>
+    </data_manager>
+<data_manager id="data_manager_spacy_models" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_spacy_models/data_manager/data_manager_spacy_models/0.0.1" shed_conf_file="/cvmfs/test.galaxyproject.org/config/shed_tool_conf.xml">
+        <tool file="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_spacy_models/370b0851d1af/data_manager_spacy_models/data_manager/data_manager_spacy_models.xml" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_spacy_models/data_manager_spacy_models/3.8.11+galaxy0"><tool_shed>toolshed.g2.bx.psu.edu</tool_shed><repository_name>data_manager_spacy_models</repository_name><repository_owner>iuc</repository_owner><installed_changeset_revision>370b0851d1af</installed_changeset_revision><id>toolshed.g2.bx.psu.edu/repos/iuc/data_manager_spacy_models/data_manager_spacy_models/3.8.11+galaxy0</id><version>3.8.11+galaxy0</version></tool><data_table name="spacy_models">
+            <output>
+                <column name="value"/>
+                <column name="name"/>
+                <column name="model"/>
+                <column name="lang"/>
+                <column name="version"/>
+                <column name="model_path" output_ref="out_file">
+                    <move type="directory" relativize_symlinks="True">
+                        <source>${model_path}</source>
+                        <target base="${GALAXY_DATA_MANAGER_DATA_PATH}">spacy_models/${value}</target>
+                    </move>
+                    <value_translation>${GALAXY_DATA_MANAGER_DATA_PATH}/spacy_models/${value}</value_translation>
+                    <value_translation type="function">abspath</value_translation>
+                </column>
+            </output>
+        </data_table>
+    </data_manager>
+<data_manager id="rna_star_index_builder" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_star_index_builder/data_manager/rna_star_index_builder/0.0.1" shed_conf_file="/cvmfs/test.galaxyproject.org/config/shed_tool_conf.xml">
+        <tool file="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_star_index_builder/7e9d81e30fba/data_manager_star_index_builder/data_manager/rna_star_index_builder.xml" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_star_index_builder/rna_star_index_builder_data_manager/2.7.4a+galaxy4"><tool_shed>toolshed.g2.bx.psu.edu</tool_shed><repository_name>data_manager_star_index_builder</repository_name><repository_owner>iuc</repository_owner><installed_changeset_revision>7e9d81e30fba</installed_changeset_revision><id>toolshed.g2.bx.psu.edu/repos/iuc/data_manager_star_index_builder/rna_star_index_builder_data_manager/2.7.4a+galaxy4</id><version>2.7.4a+galaxy4</version></tool><data_table name="rnastar_index2x_versioned">
+            <output>
+                <column name="value"/>
+                <column name="dbkey"/>
+                <column name="name"/>
+                <column name="path" output_ref="out_file">
+                    <move type="directory" relativize_symlinks="True">
+                        <!-- <source>${path}</source>
+                            out_file.extra_files_path is used as base by default
+                            if no source, eg for type=directory, then refers to base 
+                        -->
+                        <target base="${GALAXY_DATA_MANAGER_DATA_PATH}">genomes/${dbkey}/rnastar_index/v${version}/${value}</target>
+                    </move>
+                    <value_translation>${GALAXY_DATA_MANAGER_DATA_PATH}/genomes/${dbkey}/rnastar_index/v${version}/${value}</value_translation>
+                    <value_translation type="function">abspath</value_translation>
+                </column>
+                <column name="with_gene_model"/>
+                <column name="version"/>
+            </output>
+        </data_table>
+    </data_manager>
+<data_manager id="data_manager_ms2pip_models" guid="toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_ms2pip_models/data_manager/data_manager_ms2pip_models/0.0.1" shed_conf_file="/cvmfs/test.galaxyproject.org/config/shed_tool_conf.xml">
+        <tool file="toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_ms2pip_models/4540857b40e0/data_manager_ms2pip_models/data_manager/ms2pip_models_install.xml" guid="toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_ms2pip_models/data_manager_ms2pip_models/1.0.0+galaxy0"><tool_shed>toolshed.g2.bx.psu.edu</tool_shed><repository_name>data_manager_ms2pip_models</repository_name><repository_owner>galaxyp</repository_owner><installed_changeset_revision>4540857b40e0</installed_changeset_revision><id>toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_ms2pip_models/data_manager_ms2pip_models/1.0.0+galaxy0</id><version>1.0.0+galaxy0</version></tool><data_table name="ms2pip_models">
+            <output>
+                <column name="value"/>
+                <column name="name"/>
+                <column name="version"/>
+                <column name="models"/>
+                <column name="files"/>
+                <column name="sha1"/>
+                <column name="path" output_ref="out_file">
+                    <move type="directory" relativize_symlinks="True">
+                        <source>${path}</source>
+                        <target base="${GALAXY_DATA_MANAGER_DATA_PATH}">ms2pip/${value}</target>
+                    </move>
+                    <value_translation>${GALAXY_DATA_MANAGER_DATA_PATH}/ms2pip/${value}</value_translation>
+                    <value_translation type="function">abspath</value_translation>
+                </column>
+            </output>
+        </data_table>
+    </data_manager>
+<data_manager id="data_manager_ms2pip_models" guid="toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_ms2pip_models/data_manager/data_manager_ms2pip_models/0.0.1" shed_conf_file="/cvmfs/test.galaxyproject.org/config/shed_tool_conf.xml">
+        <tool file="toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_ms2pip_models/3f82f558cde6/data_manager_ms2pip_models/data_manager/ms2pip_models_install.xml" guid="toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_ms2pip_models/data_manager_ms2pip_models/1.0.0+galaxy1"><tool_shed>toolshed.g2.bx.psu.edu</tool_shed><repository_name>data_manager_ms2pip_models</repository_name><repository_owner>galaxyp</repository_owner><installed_changeset_revision>3f82f558cde6</installed_changeset_revision><id>toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_ms2pip_models/data_manager_ms2pip_models/1.0.0+galaxy1</id><version>1.0.0+galaxy1</version></tool><data_table name="ms2pip_models">
+            <output>
+                <column name="value"/>
+                <column name="name"/>
+                <column name="version"/>
+                <column name="models"/>
+                <column name="files"/>
+                <column name="sha1"/>
+                <column name="path" output_ref="out_file">
+                    <move type="directory" relativize_symlinks="True">
+                        <source>${path}</source>
+                        <target base="${GALAXY_DATA_MANAGER_DATA_PATH}">ms2pip/${value}</target>
+                    </move>
+                    <value_translation>${GALAXY_DATA_MANAGER_DATA_PATH}/ms2pip/${value}</value_translation>
+                    <value_translation type="function">abspath</value_translation>
+                </column>
+            </output>
+        </data_table>
+    </data_manager>
+<data_manager id="phabox_build_database" guid="toolshed.g2.bx.psu.edu/repos/ufz/phabox_build_database/data_manager/phabox_build_database/0.0.1" shed_conf_file="/cvmfs/test.galaxyproject.org/config/shed_tool_conf.xml">
+        <tool file="toolshed.g2.bx.psu.edu/repos/ufz/phabox_build_database/b5a3d843e7ed/phabox_build_database/data_manager/phabox_datamanager.xml" guid="toolshed.g2.bx.psu.edu/repos/ufz/phabox_build_database/phabox_build_database/2.2+galaxy0"><tool_shed>toolshed.g2.bx.psu.edu</tool_shed><repository_name>phabox_build_database</repository_name><repository_owner>ufz</repository_owner><installed_changeset_revision>b5a3d843e7ed</installed_changeset_revision><id>toolshed.g2.bx.psu.edu/repos/ufz/phabox_build_database/phabox_build_database/2.2+galaxy0</id><version>2.2+galaxy0</version></tool><data_table name="phabox">
+            <output>
+                <column name="value"/>
+                <column name="name"/>
+                <column name="version"/>
+                <column name="path" output_ref="out_file">
+                    <move type="directory">
+                        <source>${path}</source>
+                        <target base="${GALAXY_DATA_MANAGER_DATA_PATH}">phabox/${value}</target>
+                    </move>
+                    <value_translation>${GALAXY_DATA_MANAGER_DATA_PATH}/phabox/${value}</value_translation>
+                    <value_translation type="function">abspath</value_translation>
+                </column>
+            </output>
+        </data_table>
+    </data_manager>
+<data_manager id="data_manager_metaphlan_download" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_metaphlan_database_downloader/data_manager/data_manager_metaphlan_download/0.0.1" shed_conf_file="/cvmfs/test.galaxyproject.org/config/shed_tool_conf.xml">
+        <tool file="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_metaphlan_database_downloader/8185fd6449d9/data_manager_metaphlan_database_downloader/data_manager/data_manager_metaphlan_download.xml" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_metaphlan_database_downloader/data_manager_metaphlan_download/4.3+galaxy0"><tool_shed>toolshed.g2.bx.psu.edu</tool_shed><repository_name>data_manager_metaphlan_database_downloader</repository_name><repository_owner>iuc</repository_owner><installed_changeset_revision>8185fd6449d9</installed_changeset_revision><id>toolshed.g2.bx.psu.edu/repos/iuc/data_manager_metaphlan_database_downloader/data_manager_metaphlan_download/4.3+galaxy0</id><version>4.3+galaxy0</version></tool><data_table name="metaphlan_database_versioned">  <!-- Defines a Data Table to be modified. -->
+            <output> <!-- Handle the output of the Data Manager Tool -->
+                <column name="value"/>  <!-- columns that are going to be specified by the Data Manager Tool -->
+                <column name="name"/>  <!-- columns that are going to be specified by the Data Manager Tool -->
+                <column name="dbkey"/> <!-- columns that are going to be specified by the Data Manager Tool -->
+                <column name="path" output_ref="out_file">
+                    <move type="directory">
+                        <source>${path}</source>
+                        <target base="${GALAXY_DATA_MANAGER_DATA_PATH}">metaphlan/data/${dbkey}</target>
+                    </move>
+                    <value_translation>${GALAXY_DATA_MANAGER_DATA_PATH}/metaphlan/data/${dbkey}</value_translation>
+                    <value_translation type="function">abspath</value_translation>
+                </column>
+                <column name="db_version"/> <!-- columns that are going to be specified by the Data Manager Tool -->
+            </output>
+        </data_table>
+    </data_manager>
+<data_manager id="busco_fetcher" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco/data_manager/busco_fetcher/0.0.1" shed_conf_file="/cvmfs/test.galaxyproject.org/config/shed_tool_conf.xml">
+        <tool file="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco/9347b0ea9264/data_manager_fetch_busco/data_manager/busco_fetcher.xml" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco/busco_fetcher/6.1.0+galaxy2"><tool_shed>toolshed.g2.bx.psu.edu</tool_shed><repository_name>data_manager_fetch_busco</repository_name><repository_owner>iuc</repository_owner><installed_changeset_revision>9347b0ea9264</installed_changeset_revision><id>toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco/busco_fetcher/6.1.0+galaxy2</id><version>6.1.0+galaxy2</version></tool><data_table name="busco_database">
+            <output>
+                <column name="value"/>
+                <column name="name"/>
+                <column name="version"/>
+                <column name="path" output_ref="out_file">
+                    <move type="directory" relativize_symlinks="True">
+                        <target base="${GALAXY_DATA_MANAGER_DATA_PATH}">busco/${value}</target>
+                    </move>
+                    <value_translation>${GALAXY_DATA_MANAGER_DATA_PATH}/busco/${value}</value_translation>
+                    <value_translation type="function">abspath</value_translation>
+                </column>
+            </output>
+        </data_table>
+    </data_manager>
+<data_manager id="busco_fetcher_options" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco_options/data_manager/busco_fetcher_options/0.0.1" shed_conf_file="/cvmfs/test.galaxyproject.org/config/shed_tool_conf.xml">
+        <tool file="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco_options/a9e277918026/data_manager_fetch_busco_options/data_manager/busco_options.xml" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco_options/busco_fetcher_options/6.1.0+galaxy0"><tool_shed>toolshed.g2.bx.psu.edu</tool_shed><repository_name>data_manager_fetch_busco_options</repository_name><repository_owner>iuc</repository_owner><installed_changeset_revision>a9e277918026</installed_changeset_revision><id>toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco_options/busco_fetcher_options/6.1.0+galaxy0</id><version>6.1.0+galaxy0</version></tool><data_table name="busco_database_options">
+            <output>
+                <column name="value"/>
+                <column name="name"/>
+                <column name="db_value"/>
+            </output>
+        </data_table>
+
+    </data_manager>
+<data_manager id="data_manager_humann_download" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_humann_database_downloader/data_manager/data_manager_humann_download/0.0.1" shed_conf_file="/cvmfs/test.galaxyproject.org/config/shed_tool_conf.xml">
+        <tool file="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_humann_database_downloader/1bbd6bb2a166/data_manager_humann_database_downloader/data_manager/data_manager_humann_download.xml" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_humann_database_downloader/data_manager_humann_download/3.9+galaxy1"><tool_shed>toolshed.g2.bx.psu.edu</tool_shed><repository_name>data_manager_humann_database_downloader</repository_name><repository_owner>iuc</repository_owner><installed_changeset_revision>1bbd6bb2a166</installed_changeset_revision><id>toolshed.g2.bx.psu.edu/repos/iuc/data_manager_humann_database_downloader/data_manager_humann_download/3.9+galaxy1</id><version>3.9+galaxy1</version></tool><data_table name="humann_nucleotide_database">  <!-- Defines a Data Table to be modified. -->
+            <output> <!-- Handle the output of the Data Manager Tool -->
+                <column name="value"/>  <!-- columns that are going to be specified by the Data Manager Tool -->
+                <column name="name"/>  <!-- columns that are going to be specified by the Data Manager Tool -->
+                <column name="dbkey"/> <!-- columns that are going to be specified by the Data Manager Tool -->
+                <column name="path" output_ref="out_file">
+                    <move type="directory">
+                        <source>${path}</source>
+                        <target base="${GALAXY_DATA_MANAGER_DATA_PATH}">humann/data/nucleotide_database/${value}</target>
+                    </move>
+                    <value_translation>${GALAXY_DATA_MANAGER_DATA_PATH}/humann/data/nucleotide_database/${value}</value_translation>
+                </column>
+            </output>
+        </data_table>
+        <data_table name="humann_protein_database">  <!-- Defines a Data Table to be modified. -->
+            <output> <!-- Handle the output of the Data Manager Tool -->
+                <column name="value"/>  <!-- columns that are going to be specified by the Data Manager Tool -->
+                <column name="name"/>  <!-- columns that are going to be specified by the Data Manager Tool -->
+                <column name="dbkey"/> <!-- columns that are going to be specified by the Data Manager Tool -->
+                <column name="path" output_ref="out_file">
+                    <move type="directory">
+                        <source>${path}</source>
+                        <target base="${GALAXY_DATA_MANAGER_DATA_PATH}">humann/data/protein_database/${value}</target>
+                    </move>
+                    <value_translation>${GALAXY_DATA_MANAGER_DATA_PATH}/humann/data/protein_database/${value}</value_translation>
+                </column>
+            </output>
+        </data_table>
+        <data_table name="humann_utility_mapping">  <!-- Defines a Data Table to be modified. -->
+            <output> <!-- Handle the output of the Data Manager Tool -->
+                <column name="value"/>  <!-- columns that are going to be specified by the Data Manager Tool -->
+                <column name="name"/>  <!-- columns that are going to be specified by the Data Manager Tool -->
+                <column name="dbkey"/> <!-- columns that are going to be specified by the Data Manager Tool -->
+                <column name="path" output_ref="out_file">
+                    <move type="file" relativize_symlinks="False">
+                        <source>${path}</source>
+                        <target base="${GALAXY_DATA_MANAGER_DATA_PATH}">humann/data/utility_mapping/${value}</target>
+                    </move>
+                    <value_translation>${GALAXY_DATA_MANAGER_DATA_PATH}/humann/data/utility_mapping/${value}</value_translation>
+                </column>
+            </output>
+        </data_table>
+    </data_manager>
+<data_manager id="kaiju_data_manager" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_kaiju/data_manager/kaiju_data_manager/0.0.1" shed_conf_file="/cvmfs/test.galaxyproject.org/config/shed_tool_conf.xml">
+        <tool file="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_kaiju/3a3c8f760060/data_manager_kaiju/data_manager/kaiju_data_manager.xml" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_kaiju/kaiju_data_manager/1.10.1+galaxy1"><tool_shed>toolshed.g2.bx.psu.edu</tool_shed><repository_name>data_manager_kaiju</repository_name><repository_owner>iuc</repository_owner><installed_changeset_revision>3a3c8f760060</installed_changeset_revision><id>toolshed.g2.bx.psu.edu/repos/iuc/data_manager_kaiju/kaiju_data_manager/1.10.1+galaxy1</id><version>1.10.1+galaxy1</version></tool><data_table name="kaiju">
+            <output>
+                <column name="value"/>
+                <column name="name"/>
+                <column name="path" output_ref="out_file">
+                    <move type="directory" relativize_symlinks="True">
+                        <target base="${GALAXY_DATA_MANAGER_DATA_PATH}">kaiju/${value}/</target>
+                    </move>
+                    <value_translation>${GALAXY_DATA_MANAGER_DATA_PATH}/kaiju/${value}/</value_translation>
+                    <value_translation type="function">abspath</value_translation>
+                </column>
+                <column name="version"/>
+            </output>
+        </data_table>
+    </data_manager>
+<data_manager id="data_manager_alphapeptdeep_models" guid="toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_alphapeptdeep_models/data_manager/data_manager_alphapeptdeep_models/0.0.1" shed_conf_file="/cvmfs/test.galaxyproject.org/config/shed_tool_conf.xml">
+        <tool file="toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_alphapeptdeep_models/c147a32f03f8/data_manager_alphapeptdeep_models/data_manager/alphapeptdeep_models_install.xml" guid="toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_alphapeptdeep_models/data_manager_alphapeptdeep_models/1.4.1+galaxy0"><tool_shed>toolshed.g2.bx.psu.edu</tool_shed><repository_name>data_manager_alphapeptdeep_models</repository_name><repository_owner>galaxyp</repository_owner><installed_changeset_revision>c147a32f03f8</installed_changeset_revision><id>toolshed.g2.bx.psu.edu/repos/galaxyp/data_manager_alphapeptdeep_models/data_manager_alphapeptdeep_models/1.4.1+galaxy0</id><version>1.4.1+galaxy0</version></tool><data_table name="alphapeptdeep_models">
+            <output>
+                <column name="value"/>
+                <column name="name"/>
+                <column name="model_version"/>
+                <column name="peptdeep_version"/>
+                <column name="files"/>
+                <column name="sha256"/>
+                <column name="url"/>
+                <column name="path" output_ref="out_file">
+                    <move type="directory" relativize_symlinks="True">
+                        <source>${path}</source>
+                        <target base="${GALAXY_DATA_MANAGER_DATA_PATH}">alphapeptdeep/${value}</target>
+                    </move>
+                    <value_translation>${GALAXY_DATA_MANAGER_DATA_PATH}/alphapeptdeep/${value}</value_translation>
+                    <value_translation type="function">abspath</value_translation>
+                </column>
+            </output>
+        </data_table>
+    </data_manager>
+<data_manager id="busco_fetcher_options" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco_options/data_manager/busco_fetcher_options/0.0.1" shed_conf_file="/cvmfs/test.galaxyproject.org/config/shed_tool_conf.xml">
+        <tool file="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco_options/eef9ff971751/data_manager_fetch_busco_options/data_manager/busco_options.xml" guid="toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco_options/busco_fetcher_options/6.1.0+galaxy1"><tool_shed>toolshed.g2.bx.psu.edu</tool_shed><repository_name>data_manager_fetch_busco_options</repository_name><repository_owner>iuc</repository_owner><installed_changeset_revision>eef9ff971751</installed_changeset_revision><id>toolshed.g2.bx.psu.edu/repos/iuc/data_manager_fetch_busco_options/busco_fetcher_options/6.1.0+galaxy1</id><version>6.1.0+galaxy1</version></tool><data_table name="busco_database_options">
+            <output>
+                <column name="value"/>
+                <column name="name"/>
+                <column name="db_value"/>
+            </output>
+        </data_table>
+
+    </data_manager>
 </data_managers>

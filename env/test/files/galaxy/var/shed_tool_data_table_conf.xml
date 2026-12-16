@@ -4244,4 +4244,24 @@
         <columns>value, dbkey, name, version, soft_compatibility_version, description, path</columns>
         <file path="/galaxy/server/config/mutable/shed/defense-finder.2.loc"/>
     </table>
+    <table name="savont_dbs" comment_char="#">
+        <columns>value, name, tool_version, path</columns>
+        <file path="/galaxy/server/config/mutable/shed/savont_dbs.loc"/>
+    </table>
+    <table name="spacy_models" comment_char="#" allow_duplicate_entries="False">
+        <columns>value, name, model, lang, version, model_path</columns>
+        <file path="/galaxy/server/config/mutable/shed/spacy_models.loc"/>
+    </table>
+    <table name="ms2pip_models" comment_char="#">
+        <columns>value, name, version, models, files, sha1, path</columns>
+        <file path="/galaxy/server/config/mutable/shed/ms2pip_models.loc"/>
+    </table>
+    <table name="phabox" comment_char="#">
+        <columns>value, name, version, path</columns>
+        <file path="/galaxy/server/config/mutable/shed/phabox.loc"/>
+    </table>
+    <table name="alphapeptdeep_models" comment_char="#" allow_duplicate_entries="False">
+        <columns>value, name, model_version, peptdeep_version, files, sha256, url, path</columns>
+        <file path="/galaxy/server/config/mutable/shed/alphapeptdeep_models.loc"/>
+    </table>
 </tables>
