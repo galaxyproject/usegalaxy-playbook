@@ -1893,6 +1893,13 @@ tools:
       reject:
       - hpc
 
+  toolshed.g2.bx.psu.edu/repos/nekrut/focaloop_[^/]*/focaloop_[^/]*/0\.5\.6.*:
+    params:
+      container_override: [{type: singularity, shell: '/bin/sh', identifier: "/cvmfs/main.galaxyproject.org/singularity/focaloop:0.5.6--0"}]
+    scheduling:
+      reject:
+      - hpc
+
   toolshed.g2.bx.psu.edu/repos/nekrut/focaloop_expressionloop/focaloop_expressionloop/.*:
     cores: 16
     mem: 58
@@ -1915,6 +1922,10 @@ tools:
     scheduling:
       accept:
       - training-large
+    rules:
+    - id: focaloop_assemblyloop_large_input_rule
+      if: input_size >= 20
+      cores: 64
 
   toolshed.g2.bx.psu.edu/repos/nekrut/focaloop_chrom_align/focaloop_chrom_align/.*:
     cores: 8
