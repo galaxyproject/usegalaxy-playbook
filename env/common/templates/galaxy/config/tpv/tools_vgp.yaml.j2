@@ -171,40 +171,41 @@ tools:
         (input_size < 3.5 and ont) or (input_size < 9.4 and not ont)
       cores: 8
       mem: 28
-    - id: hifiasm_scalable_input_rule_ont
-      #if: input_size >= 4 and input_size < 240
-      if: |
-        options = job.get_param_values(app)
-        ont = options.get("mode", {}).get("mode_selector", None) == "ont"
-        input_size >= 3.5 and input_size < 120 and ont
-      cores: 16
-      mem: min(max(int(input_size * 8), 28), max_scaled_mem)
-      context:
-        # avoid default time on the non-VGP rule
-        time: 144:00:00
-    - id: hifiasm_scalable_input_rule
-      if: |
-        options = job.get_param_values(app)
-        ont = options.get("mode", {}).get("mode_selector", None) == "ont"
-        input_size >= 9.4 and input_size < 240 and not ont
-      cores: 16
-      mem: min(max(int(input_size * 4), 28), max_scaled_mem)
-      context:
-        # avoid default time on the non-VGP rule
-        time: 144:00:00
-    - id: hifiasm_vgp_em_input_rule
-      if: |
-        options = job.get_param_values(app)
-        ont = options.get("mode", {}).get("mode_selector", None) == "ont"
-        (input_size >= 120 and ont) or input_size >= 240
-      # Bridges-2 EM
-      #cores: min(max(int((input_size * 4)/1024), 1), 4) * 24
-      # just needs to be inside the min/max range, mem is a product of cores
-      #mem: 1024
-      # Stampede3 nvdimm
-      cores: 80
-      mem: 3080
-      scheduling:
-        require:
-        - stampede3-nvdimm
-        #- bridges2-em
+    # While Bridges-2 is down just try everything on JS2
+    #- id: hifiasm_scalable_input_rule_ont
+    #  #if: input_size >= 4 and input_size < 240
+    #  if: |
+    #    options = job.get_param_values(app)
+    #    ont = options.get("mode", {}).get("mode_selector", None) == "ont"
+    #    input_size >= 3.5 and input_size < 120 and ont
+    #  cores: 16
+    #  mem: min(max(int(input_size * 8), 28), max_scaled_mem)
+    #  context:
+    #    # avoid default time on the non-VGP rule
+    #    time: 144:00:00
+    #- id: hifiasm_scalable_input_rule
+    #  if: |
+    #    options = job.get_param_values(app)
+    #    ont = options.get("mode", {}).get("mode_selector", None) == "ont"
+    #    input_size >= 9.4 and input_size < 240 and not ont
+    #  cores: 16
+    #  mem: min(max(int(input_size * 4), 28), max_scaled_mem)
+    #  context:
+    #    # avoid default time on the non-VGP rule
+    #    time: 144:00:00
+    #- id: hifiasm_vgp_em_input_rule
+    #  if: |
+    #    options = job.get_param_values(app)
+    #    ont = options.get("mode", {}).get("mode_selector", None) == "ont"
+    #    (input_size >= 120 and ont) or input_size >= 240
+    #  # Bridges-2 EM
+    #  cores: min(max(int((input_size * 4)/1024), 1), 4) * 24
+    #  # just needs to be inside the min/max range, mem is a product of cores
+    #  mem: 1024
+    #  # Stampede3 nvdimm
+    #  #cores: 80
+    #  #mem: 3080
+    #  scheduling:
+    #    require:
+    #    #- stampede3-nvdimm
+    #    - bridges2-em
