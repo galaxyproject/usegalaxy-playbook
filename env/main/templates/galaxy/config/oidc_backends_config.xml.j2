@@ -31,6 +31,14 @@
         <client_secret>{{ galaxy_keycloak_client_secret }}</client_secret>
         <redirect_uri>{{ galaxy_config[galaxy_app_config_section]['galaxy_infrastructure_url'] }}/authnz/keycloak/callback</redirect_uri>
         <!--
+        Signing out of Galaxy also ends the Keycloak session (RP-initiated logout
+        with the stored id_token), so the next SSO sign-in shows Keycloak's login
+        page instead of silently signing the same account back in. Keycloak sends
+        the browser back to post_user_logout_href, which the client's
+        post_logout_redirect_uris (infrastructure-playbook) must allow.
+        -->
+        <enable_idp_logout>true</enable_idp_logout>
+        <!--
         Login button image, styled like Google's (white, light shadow, Galaxy
         logo, "Sign in with Galaxy SSO"). Inline SVG so nothing has to be hosted;
         the readable source is the base64 payload decoded.
