@@ -14,6 +14,13 @@
         <redirect_uri>https://test.galaxyproject.org/authnz/google/callback</redirect_uri>
         <icon>https://developers.google.com/identity/images/btn_google_signin_light_normal_web.png</icon>
         <prompt>consent</prompt>
+        <!--
+        Show Galaxy's new-account page (the terms from terms_url, with an accept
+        checkbox) before creating an account for a first-time Google user. This is
+        also the signup Keycloak sends Google users with no Galaxy account to (its
+        galaxy_signup_url), so they see and accept the terms there too.
+        -->
+        <require_create_confirmation>true</require_create_confirmation>
     </provider>
     <!--
     Keycloak (auth.usegalaxy.org), "galaxy-test" realm. Authenticates against
@@ -28,5 +35,13 @@
         <client_id>{{ galaxy_keycloak_client_id }}</client_id>
         <client_secret>{{ galaxy_keycloak_client_secret }}</client_secret>
         <redirect_uri>https://test.galaxyproject.org/authnz/keycloak/callback</redirect_uri>
+        <!--
+        Signing out of Galaxy also ends the Keycloak session (RP-initiated logout
+        with the stored id_token), so the next SSO sign-in shows Keycloak's login
+        page instead of silently signing the same account back in. Keycloak sends
+        the browser back to post_user_logout_href, which the client's
+        post_logout_redirect_uris (infrastructure-playbook) must allow.
+        -->
+        <enable_idp_logout>true</enable_idp_logout>
     </provider>
 </OIDC>

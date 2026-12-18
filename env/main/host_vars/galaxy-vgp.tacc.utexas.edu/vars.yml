@@ -93,6 +93,14 @@ galaxy_config_templates:
     dest: "{{ galaxy_config.galaxy.vault_config_file }}"
   - src: templates/galaxy/config/file_source_templates.yml.j2
     dest: "{{ galaxy_config_dir }}/file_source_templates.yml"
+  - src: templates/galaxy/config/oidc_config.xml.j2
+    dest: "{{ galaxy_config[galaxy_app_config_section]['oidc_config_file'] }}"
+  - src: templates/galaxy/config/oidc_backends_config.xml.j2
+    dest: "{{ galaxy_config[galaxy_app_config_section]['oidc_backends_config_file'] }}"
+
+# Keycloak (Galaxy SSO) only: Galaxy's own Google login would need VGP's callback
+# added to the Google OAuth client first. Google still works through Keycloak.
+galaxy_oidc_google_enabled: false
 
 # themes are deployed manually for VGP
 __galaxy_manage_themes: false
@@ -139,6 +147,8 @@ galaxy_config_hash:
     data_manager_config_file: "{{ galaxy_config_dir }}/data_manager_conf.xml"
     themes_config_file: "{{ galaxy_config_dir }}/themes_conf.yml"
     vault_config_file: "{{ galaxy_config_dir }}/vault_conf.yml"
+    oidc_config_file: "{{ galaxy_config_dir }}/oidc_config.xml"
+    oidc_backends_config_file: "{{ galaxy_config_dir }}/oidc_backends_config.xml"
     file_source_templates_config_file: "{{ galaxy_config_dir }}/file_source_templates.yml"
 
     migrated_tools_config: "/cvmfs/main.galaxyproject.org/config/migrated_tools_conf.xml"
@@ -262,6 +272,7 @@ galaxy_config_hash:
     log_actions: false
     debug: false
     use_pbkdf2: true
+    enable_oidc: true
     allow_user_deletion: true
     allow_user_dataset_purge: true
     enable_quotas: true

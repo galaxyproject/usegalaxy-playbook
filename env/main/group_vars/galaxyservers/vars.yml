@@ -10,6 +10,10 @@ pulsar_relay_password_udt: "{{ vault_pulsar_relay_password_udt }}"
 # used by: oidc backends config template
 galaxy_google_client_id: "{{ vault_galaxy_google_client_id }}"
 galaxy_google_client_secret: "{{ vault_galaxy_google_client_secret }}"
+# Keycloak "galaxy" realm, galaxy-api client. The secret must match
+# vault_keycloak_galaxy_api_client_secret in the infrastructure-playbook.
+galaxy_keycloak_client_id: galaxy-api
+galaxy_keycloak_client_secret: "{{ vault_galaxy_keycloak_client_secret }}"
 
 # used by: object store config template
 galaxy_minio_idc_access_key: "idc"
