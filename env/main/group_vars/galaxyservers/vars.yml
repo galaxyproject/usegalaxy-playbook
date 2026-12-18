@@ -150,9 +150,6 @@ galaxy_job_conf_base_runners:
   anvil:
     load: galaxy.jobs.runners.pulsar:PulsarMQJobRunner
     manager: anvil
-  rockfish_devgalaxy:
-    load: galaxy.jobs.runners.pulsar:PulsarMQJobRunner
-    manager: rockfish_devgalaxy
 
 galaxy_job_conf_relay_runners:
   vista:
@@ -283,29 +280,6 @@ galaxy_job_conf_singularity_volumes:
     - "/cvmfs/vgp.galaxyproject.org:ro"
     - "/cvmfs/idc.galaxyproject.org:ro"
     - "/tmp:rw"
-  rockfish:
-    - "$tool_directory:ro"
-    - "$working_directory:rw"
-    - "$job_directory/tool_script.sh:ro"
-    - "$job_directory/inputs:ro"
-    - "$job_directory/configs:rw"
-    - "$job_directory/unstructured:ro"
-    - "$job_directory/outputs:rw"
-    - "$job_directory/tmp:rw"
-    - "/cvmfs/data.galaxyproject.org:ro"
-    - "/cvmfs/brc.galaxyproject.org:ro"
-    - "/cvmfs/vgp.galaxyproject.org:ro"
-    - "/tmp:rw"
-  rockfish_devgalaxy:
-    - "$tool_directory:ro"
-    - "$working_directory:rw"
-    - "$job_directory/tool_script.sh:ro"
-    - "$job_directory/inputs:ro"
-    - "$job_directory/configs:rw"
-    - "$job_directory/unstructured:ro"
-    - "$job_directory/outputs:rw"
-    - "$job_directory/tmp:rw"
-    - "/tmp:rw"
   # the tacc-apptainer module mostly automatically sets up mounts, but we need to ensure that /tmp inside the container
   # is always the host /tmp (e.g. in trinity containers it is /var/tmp)
   tacc_hpc:
@@ -435,13 +409,6 @@ galaxy_job_conf_limits:
     id: expanse
     value: 2
   - type: environment_user_concurrent_jobs
-    id: rockfish
-    value: 1
-  - type: environment_total_concurrent_jobs
-    id: rockfish_devgalaxy
-    # actually controlled via TPV rules so this is more of a failsafe
-    value: 4
-  - type: environment_user_concurrent_jobs
     id: stampede3_skx
     value: 2
   - type: environment_user_concurrent_jobs
@@ -467,10 +434,6 @@ galaxy_job_conf_limits:
     id: anvil
     # limit is 6400 cores
     value: 100
-  - type: environment_total_concurrent_jobs
-    id: rockfish
-    # doesn't have a published limit
-    value: 50
   - type: environment_total_concurrent_jobs
     id: frontera
     value: 20
