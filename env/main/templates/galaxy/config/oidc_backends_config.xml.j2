@@ -1,5 +1,6 @@
 <?xml version="1.0"?>
 <OIDC>
+{% if galaxy_oidc_google_enabled | default(true) %}
     <provider name="google">
         <client_id>{{ galaxy_google_client_id }}</client_id>
         <client_secret>{{ galaxy_google_client_secret }}</client_secret>
@@ -14,9 +15,11 @@
         -->
         <require_create_confirmation>true</require_create_confirmation>
     </provider>
+{% endif %}
     <!--
-    Keycloak (auth.usegalaxy.org), "galaxy" realm. Authenticates against
-    Galaxy accounts via the realm's user-storage federation. <url> is the realm
+    Keycloak (auth.usegalaxy.org), "galaxy" realm, for usegalaxy.org and VGP
+    (both use Main's database; the redirect URI follows galaxy_infrastructure_url).
+    Authenticates against Galaxy accounts via the realm's user-storage federation. <url> is the realm
     base; Galaxy appends /.well-known/openid-configuration. The client
     (galaxy-api) and its secret are provisioned in the infrastructure-playbook
     keycloak role; the secret here must match its
@@ -26,7 +29,7 @@
         <url>https://auth.usegalaxy.org/realms/galaxy</url>
         <client_id>{{ galaxy_keycloak_client_id }}</client_id>
         <client_secret>{{ galaxy_keycloak_client_secret }}</client_secret>
-        <redirect_uri>https://usegalaxy.org/authnz/keycloak/callback</redirect_uri>
+        <redirect_uri>{{ galaxy_config[galaxy_app_config_section]['galaxy_infrastructure_url'] }}/authnz/keycloak/callback</redirect_uri>
         <!--
         Login button image, styled like Google's (white, light shadow, Galaxy
         logo, "Sign in with Galaxy SSO"). Inline SVG so nothing has to be hosted;

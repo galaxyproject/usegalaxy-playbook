@@ -288,8 +288,8 @@ base_app_main: &BASE_APP_MAIN
   # Galaxy signup (galaxy_signup_next in infrastructure-playbook's keycloak_realms).
   allowed_login_redirect_hosts:
     - dev.brc-analytics.org
-    - orbit.galaxyproject.org
     - mcp.galaxyproject.org
+    # add orbit.galaxyproject.org once hosted Orbit exists (no DNS yet)
   enable_quotas: true
   track_jobs_in_database: true
   retry_metadata_internally: false
