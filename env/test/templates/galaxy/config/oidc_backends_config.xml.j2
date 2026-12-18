@@ -14,6 +14,13 @@
         <redirect_uri>https://test.galaxyproject.org/authnz/google/callback</redirect_uri>
         <icon>https://developers.google.com/identity/images/btn_google_signin_light_normal_web.png</icon>
         <prompt>consent</prompt>
+        <!--
+        Show Galaxy's new-account page (the terms from terms_url, with an accept
+        checkbox) before creating an account for a first-time Google user. This is
+        also the signup Keycloak sends Google users with no Galaxy account to (its
+        galaxy_signup_url), so they see and accept the terms there too.
+        -->
+        <require_create_confirmation>true</require_create_confirmation>
     </provider>
     <!--
     Keycloak (auth.usegalaxy.org), "galaxy-test" realm. Authenticates against
