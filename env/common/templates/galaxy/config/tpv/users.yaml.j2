@@ -85,3 +85,4 @@ users:
           - offline # allow scheduling to a destination even when it is offline
           require:
           - vista
+  {{ tpv_private_users | indent(width=2) | default('') }}
