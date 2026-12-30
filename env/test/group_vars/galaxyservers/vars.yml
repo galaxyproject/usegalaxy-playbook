@@ -137,10 +137,6 @@ galaxy_job_conf_runners:
     relay_username: pulsar
     relay_password: "{{ pulsar_relay_password }}"
     #relay_topic_prefix: "{{ galaxy_instance_codename }}"
-  bridges2:
-    load: galaxy.jobs.runners.pulsar:PulsarMQJobRunner
-    manager: test_bridges2
-    amqp_url: "{{ galaxy_job_conf_main_amqp_url }}"
   expanse:
     load: galaxy.jobs.runners.pulsar:PulsarMQJobRunner
     manager: test_expanse
@@ -166,7 +162,7 @@ galaxy_job_conf_runners:
 galaxy_job_conf_default_container_id: /cvmfs/singularity.galaxyproject.org/all/python:3.8.3
 
 # CVMFS data repos mounted by cvmfsexec destinations (see environments.yaml.j2); each needs a matching bind in the
-# cvmfsexec volume lists below (bridges2, expanse, anvil, tacc_hpc, ls6). local/jetstream use host autofs instead.
+# cvmfsexec volume lists below (expanse, anvil, tacc_hpc, ls6). local/jetstream use host autofs instead.
 # TODO: remove when Pulsars are using native cvfmsexec mode
 galaxy_job_conf_cvmfs_data_repos:
   - data.galaxyproject.org
@@ -220,21 +216,6 @@ galaxy_job_conf_singularity_volumes:
     - "/cvmfs/vgp.galaxyproject.org:ro"
     - "/cvmfs/idc.galaxyproject.org:ro"
     - "/cvmfs/{{ galaxy_instance_codename }}.galaxyproject.org:ro"
-  bridges2:
-    - "$tool_directory:ro"
-    - "$working_directory:rw"
-    - "$job_directory/tool_script.sh:ro"
-    - "$job_directory/inputs:ro"
-    - "$job_directory/configs:rw"
-    - "$job_directory/unstructured:ro"
-    - "$job_directory/outputs:rw"
-    - "$job_directory/tmp:rw"
-    - "__PULSAR_JOB_DIRECTORY__/.cvmfsexec/dist/cvmfs/data.galaxyproject.org:/cvmfs/data.galaxyproject.org:ro"
-    #- "__PULSAR_JOB_DIRECTORY__/.cvmfsexec/dist/cvmfs/main.galaxyproject.org:/cvmfs/main.galaxyproject.org:ro"
-    - "__PULSAR_JOB_DIRECTORY__/.cvmfsexec/dist/cvmfs/brc.galaxyproject.org:/cvmfs/brc.galaxyproject.org:ro"
-    - "__PULSAR_JOB_DIRECTORY__/.cvmfsexec/dist/cvmfs/vgp.galaxyproject.org:/cvmfs/vgp.galaxyproject.org:ro"
-    - "__PULSAR_JOB_DIRECTORY__/.cvmfsexec/dist/cvmfs/idc.galaxyproject.org:/cvmfs/idc.galaxyproject.org:ro"
-    - "/local:rw"
   expanse:
     - "$tool_directory:ro"
     - "$working_directory:rw"
@@ -364,9 +345,6 @@ galaxy_job_conf_limits:
     value: 2
 
   # tpv per-environment total limits
-  - type: environment_total_concurrent_jobs
-    id: bridges2
-    value: 4
   - type: environment_total_concurrent_jobs
     id: expanse
     value: 4

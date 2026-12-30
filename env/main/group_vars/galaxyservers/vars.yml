@@ -143,9 +143,6 @@ galaxy_job_conf_base_runners:
   frontera:
     load: galaxy.jobs.runners.pulsar:PulsarMQJobRunner
     manager: frontera
-  bridges2:
-    load: galaxy.jobs.runners.pulsar:PulsarMQJobRunner
-    manager: bridges2
   expanse:
     load: galaxy.jobs.runners.pulsar:PulsarMQJobRunner
     manager: expanse
@@ -240,20 +237,6 @@ galaxy_job_conf_singularity_volumes:
     - "/cvmfs/{{ galaxy_instance_codename }}.galaxyproject.org:ro"
     - "/dev/shm:rw"
     - "/tmp/slurm_job_$SLURM_JOB_ID:rw"
-  bridges2:
-    - "$tool_directory:ro"
-    - "$working_directory:rw"
-    - "$job_directory/tool_script.sh:ro"
-    - "$job_directory/inputs:ro"
-    - "$job_directory/configs:rw"
-    - "$job_directory/unstructured:ro"
-    - "$job_directory/outputs:rw"
-    - "$job_directory/tmp:rw"
-    - "__PULSAR_JOB_DIRECTORY__/.cvmfsexec/dist/cvmfs/data.galaxyproject.org:/cvmfs/data.galaxyproject.org:ro"
-    - "__PULSAR_JOB_DIRECTORY__/.cvmfsexec/dist/cvmfs/brc.galaxyproject.org:/cvmfs/brc.galaxyproject.org:ro"
-    - "__PULSAR_JOB_DIRECTORY__/.cvmfsexec/dist/cvmfs/vgp.galaxyproject.org:/cvmfs/vgp.galaxyproject.org:ro"
-    - "__PULSAR_JOB_DIRECTORY__/.cvmfsexec/dist/cvmfs/idc.galaxyproject.org:/cvmfs/idc.galaxyproject.org:ro"
-    - "/local:rw"
   expanse:
     - "$tool_directory:ro"
     - "$working_directory:rw"
@@ -405,9 +388,6 @@ galaxy_job_conf_limits:
     id: jetstream2_lm
     value: 4
   - type: environment_user_concurrent_jobs
-    id: bridges2
-    value: 2
-  - type: environment_user_concurrent_jobs
     id: expanse
     value: 2
   - type: environment_user_concurrent_jobs
@@ -425,9 +405,6 @@ galaxy_job_conf_limits:
 
   # tpv per-environment total limits
   # NOTE: these limits are used in the TPV rank function and if they are changed here they must be updated there
-  - type: environment_total_concurrent_jobs
-    id: bridges2
-    value: 100
   - type: environment_total_concurrent_jobs
     id: expanse
     # technically 64 for compute, 4096 for shared, but this prevents us from burning all of expanse at once

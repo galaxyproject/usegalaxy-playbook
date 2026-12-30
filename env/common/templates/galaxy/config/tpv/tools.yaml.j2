@@ -2144,9 +2144,6 @@ tools:
     mem: 120
     scheduling:
       reject:
-      # OSError: [Errno 28] No space left on device
-      # I think it's maybe open file handles though. Works on Anvil.
-      - bridges2
       # OSError: [Errno 12] Cannot allocate memory (on os.fork())
       - stampede3
 
