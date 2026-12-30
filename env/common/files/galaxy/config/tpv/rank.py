@@ -10,7 +10,6 @@ from tpv.core.entities import TagType
 MIN_DIVISOR = 0.01
 DEFAULT_DIVISOR = 3
 LIMITS = {
-    "bridges2": 100,
     "expanse": 64,
     "anvil": 100,
     "stampede3_skx": 20,

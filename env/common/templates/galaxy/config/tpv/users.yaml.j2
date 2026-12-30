@@ -11,18 +11,6 @@ users:
           - offline # allow scheduling to a destination even when it is offline
           require:
           - jetstream2
-  test-bridges2@usegalaxy.org:
-    rules:
-      - id: test_user_non_local_tool
-        if: not tool.id.startswith("__") and tool.tool_type not in ("data_source", "expression") and not tool.requires_galaxy_python_environment
-        cores: 16
-        mem: 64
-        scheduling:
-          accept:
-          - pulsar
-          - offline # allow scheduling to a destination even when it is offline
-          require:
-          - bridges2
   test-rockfish@usegalaxy.org:
     rules:
       - id: test_user_non_local_tool
