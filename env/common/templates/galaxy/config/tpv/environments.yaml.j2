@@ -718,6 +718,12 @@ destinations:
       value: /anvil/scratch/x-xcgalaxy/apptainer_cache
     - name: APPTAINER_PYTHREADS
       value: "9"
+    rules:
+    # sbatch fails with "Unspecified error" above the shared partition's limit of 96 hours
+    - id: anvil_max_time_rule
+      if: int((time or default_time).split(":")[0]) >= 96
+      context:
+        time: "96:00:00"
     scheduling:
       accept:
       - hpc
