@@ -1080,11 +1080,23 @@ tools:
     - name: SINGULARITYENV_QT_QPA_PLATFORM
       value: offscreen
 
+  # Galaxy picks the arm64 build otherwise, remove once https://github.com/galaxyproject/galaxy/pull/25497 is deployed
+  toolshed.g2.bx.psu.edu/repos/iuc/bandage/bandage_image/2026.12.1.*:
+    cores: 8
+    mem: 4 + 0.94 * input_size
+    params:
+      container_override: [{type: singularity, shell: '/bin/sh', identifier: "/cvmfs/singularity.galaxyproject.org/all/bandage_ng:2026.12.1--hf423fde_0"}]
+
   toolshed.g2.bx.psu.edu/repos/iuc/bandage/bandage_info/.*:
     mem: 28
 
   toolshed.g2.bx.psu.edu/repos/iuc/bandage/bandage_info/2022.09.*:
     inherits: toolshed.g2.bx.psu.edu/repos/iuc/bandage/bandage_image/2022.09.*
+
+  toolshed.g2.bx.psu.edu/repos/iuc/bandage/bandage_info/2026.12.1.*:
+    mem: 28
+    params:
+      container_override: [{type: singularity, shell: '/bin/sh', identifier: "/cvmfs/singularity.galaxyproject.org/all/bandage_ng:2026.12.1--hf423fde_0"}]
 
   # toolshed.g2.bx.psu.edu/repos/iuc/bedtools/.* in tools_pre_shared.yaml
 
